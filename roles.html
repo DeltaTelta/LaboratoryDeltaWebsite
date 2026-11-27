@@ -333,6 +333,10 @@
                         ] });
                     }
 
+                    if(role.id == "csgD") {
+                        arr.push({ label: 'Максимальный размер группы.', value: "5 игроков. "+("<span class='color-gray'>(Зависит от количетсва игроков на старте игры)</span>")+"", percent: 100, fill: 'fill-yellow' })
+                    }
+
                     if(role.id == "csgG" || role.id == "gi") {
                         arr.push({ label: 'Максимальный размер группы.', value: config.roles[role.id].groupSize+" игроков. "+(role.id == "csgG" ? "<span class='color-gray'>(+1 игрок за 2 приспешника)</span>" : "")+"", percent: 100, fill: 'fill-yellow' })
                         if(role.id == "csgG") arr.push({ label: 'Дополнительный урон от оружия по TC-21 (Вирусу) и его приспешникам.', value: config.roles["csgG"].virusDamageCp2Buff, percent: 100, fill: 'fill-red' })
@@ -614,6 +618,10 @@
                     if(value < 1) {
                         label = "Энергия за тик"
                     }
+                }
+
+                if(key == 'resistance') {
+                    value = value+1
                 }
 
                 stats.push({
