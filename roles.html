@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Справочник ролей</title>
+    <link rel="stylesheet" href="roles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Левая панель -->
+
+        <img src="images/bar_plate.png" class="downbar" alt="">
+
+        <div class="downbar_buttons">
+            <a href="index.html" class="downbar_button">ГЛАВНАЯ</a>
+            <a href="roles.html" class="downbar_button">РОЛИ</a>
+            <a href="update.html" class="downbar_button">ОБНОВЛЕНИЕ</a>
+            <a href="rules.html" class="downbar_button">ПРАВИЛА</a>
+        </div>
+
+         
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>Справочник ролей</h1>
+                <p>Выберите роль для подробной информации</p>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Поиск роли...">
+            </div>
+            <div class="role-list" id="roleList">
+                <!-- Роли генерируются JS -->
+            </div>
+        </aside>
+
+        <!-- Правая панель -->
+        <main class="main-content" id="mainContent">
+            <div class="placeholder" id="placeholder">
+                <h3>Выберите роль</h3>
+                <p>Нажмите на роль в списке слева, чтобы увидеть подробную информацию</p>
+            </div>
+            <div class="role-detail" id="roleDetail" style="display:none;"></div>
+        </main>
+    </div>
+
+    <script>
+        let config = JSON.parse('{"rolePool":["msrD","msrG","robot","csgD","sciB","csgD","sciA","csgD","sciC","sciB","sciC","robot","csgD","sciA","sciB","msrG","sciB","sciA","sciB","sciA","csgD","csgG","gi"],"specialRolesPool":{"msrR":8,"msrV":8},"maxPlayers":20,"maxProtection":6,"reactor":{"explosionTime":35000},"dimension":{"damage":1,"time":60,"giveMsrGXp":3,"giveMsrGXpDeath":7},"rolePickUpItems":{"sci":["robot_repair_kit","craft_shield","purifier","material_chip","material_glass","material_wires","material_plastic","material_metall","material_flask","material_coin","keyreactor","keyguard","keyadmin","keygenerator","interact_metall_box","card1","card2","card3","card4","card5","crowbar","cup","fuse","medkit","pills","soda","otg","crisps","upgrade_sledgehummer","sledgehummer","upgrade_crowbar","craft_electric_blade","craft_homemade_spear","craft_homemade_knife","craft_electric_club","walkie-talkie","flate","charm","mirror","polaroid","radio","craft_magnetic_mine","craft_spikes","craft_ultrasonic_repeller","craft_chemical_trap","craft_door_blocker","vase","stopwatch","skotch","material_flask&a","material_flask&b","material_flask&c1","material_flask&c2","material_flask&c3","material_flask&c4","material_flask&d","csg_shield","modularwarfare:prototype.betahelmet","modularwarfare:prototype.betavest","modularwarfare:prototype.betalegs","modularwarfare:prototype.helmet","modularwarfare:prototype.vest","modularwarfare:prototype.legs","modularwarfare:prototype.gammahelmet","modularwarfare:prototype.gammavest","modularwarfare:prototype.gammalegs","modularwarfare:prototype.cp2","modularwarfare:prototype.cp2ammo","modularwarfare:prototype.sig5","modularwarfare:prototype.sig5ammo","modularwarfare:prototype.222uk","modularwarfare:prototype.222ukammo","modularwarfare:prototype.kalak18c","modularwarfare:prototype.kalak18cammo","modularwarfare:prototype.fnx45","modularwarfare:prototype.fnx45ammo","craft_shield","csg_shield","upgrade_crowbar","tactical_knife"],"csg":["robot_repair_kit","craft_spikes","craft_ultrasonic_repeller","keyreactor","keygenerator","card4","vase","stopwatch","mirror","flate","radio","polaroid","charm","bank_romb","bank_empty","walkie-talkie","otg","medkit","crisps","soda","purifier","csg_shield","material_coin","csg_club","box","tactical_knife","modularwarfare:prototype.betahelmet","modularwarfare:prototype.betavest","modularwarfare:prototype.betalegs","modularwarfare:prototype.helmet","modularwarfare:prototype.vest","modularwarfare:prototype.legs","modularwarfare:prototype.gammahelmet","modularwarfare:prototype.gammavest","modularwarfare:prototype.gammalegs","modularwarfare:prototype.cp2","modularwarfare:prototype.cp2ammo","modularwarfare:prototype.sig5","modularwarfare:prototype.sig5ammo","modularwarfare:prototype.222uk","modularwarfare:prototype.222ukammo","modularwarfare:prototype.fnx45","modularwarfare:prototype.fnx45ammo"],"gi":["robot_repair_kit","vase","stopwatch","mirror","flate","radio","polaroid","charm","bank_romb","bank_empty","box","walkie-talkie","otg","medkit","cardgi","crisps","soda","tactical_knife","csg_shield","material_coin","modularwarfare:prototype.gihelmet","modularwarfare:prototype.givest","modularwarfare:prototype.gilegs","modularwarfare:prototype.kalak18c","modularwarfare:prototype.kalak18cammo","modularwarfare:prototype.fnx45","modularwarfare:prototype.fnx45ammo"],"robot":[]},"stopwatch":{"cooldown":0},"itemsCrashData":{"lab:upgrade_crowbar":5,"lab:crowbar":3,"lab:sledgehummer":5,"lab:upgrade_sledgehummer":7,"lab:craft_electric_club":3,"lab:tactical_knife":1,"lab:csg_club":4,"lab:craft_homemade_knife":1,"lab:craft_electric_blade":2,"lab:craft_homemade_spear":2},"bleedingsData":{"lab:craft_homemade_knife":{"time":80,"interval":20,"damage":1},"lab:tactical_knife":{"time":80,"interval":20,"damage":1},"lab:craft_spikes":{"time":40,"interval":20,"damage":1},"lab:craft_electric_blade":{"time":60,"interval":20,"damage":1},"lab:craft_homemade_spear":{"time":80,"interval":20,"damage":1},"rat":{"0":{"time":60,"interval":20,"damage":1},"1":{"time":80,"interval":20,"damage":1},"2":{"time":120,"interval":20,"damage":1}},"zombie_lvl1":{"time":80,"interval":20,"damage":1},"msrVc":{"time":80,"interval":20,"damage":1}},"crafts":{"spikes":{"strength":15,"damage":3,"radius":1},"magnetic_mine":{"strength":10,"damage":3,"radius":4,"cd":250,"electricity":{"time":200,"slowness":4}},"ultrasonic_repeller":{"strength":10,"stunTime":120,"cd":200,"radius":4},"lab:sledgehummer":{"radius":2.5,"radiusDamage":4},"lab:upgrade_sledgehummer":{"radius":3,"radiusDamage":5},"lab:craft_homemade_spear":{"throwCd":150,"throwDamage":4}},"items":{"cup":{"cd":100,"stun":40},"crisps":{"healTicks":5,"amplifier":5,"cd":30},"medkit":{"healTicks":7,"amplifier":15,"cd":100},"stunItems":{"lab:crowbar":30,"lab:upgrade_crowbar":40,"lab:upgrade_sledgehummer":200,"lab:sledgehummer":100,"lab:craft_electric_club":20,"lab:csg_club":30},"electricItems":{"lab:craft_electric_blade":{"radius":3,"time":100,"slowness":4},"lab:craft_electric_club":{"radius":3,"time":100,"slowness":4},"lab:upgrade_sledgehummer":{"radius":3,"time":200,"slowness":4}}},"roles":{"robot":{"mainData":{"hp":60,"resistance":1,"speed":0.1,"damage":4,"ambTime":400,"chargeXpTick":0.3,"electroMulctXp":10,"shockMsrGTime":80,"repairKitHeal":10},"taran":{"xp":0.5,"down":true,"cd":300,"barCd":0,"use":false,"minXp":0.5,"available":false,"timer":0,"endTimer":-1},"juggernaut":{"xp":15,"cd":200,"barCd":0,"use":false,"available":false,"tickrate":5,"radius":2,"damage":1,"shock":40,"motion":0.5,"time":90},"shield":{"xp":2,"cd":10,"barCd":0,"use":false,"available":false,"minXp":2,"damageMultiplier":0.5},"hit":{"stunTime":40,"cd":100,"selfMotion":0.4,"playerMotion":0.7,"angle":160,"distance":2}},"msrV":{"mainData":{"damage":4,"hp":35,"resistance":0,"speed":0.1,"rolesPool":["sciC","sciB","sciA"],"boomCd":1200,"infectionBoomRadius":3.5,"ambTime":0,"stage":0,"wallcorrosiaHeal":2},"virusvoice":{"xp":0,"cd":0,"barCd":0,"use":false,"available":false},"infection":{"xp":0,"cd":1200,"barCd":10,"use":false,"available":false},"virusstage":{"xp":0,"cd":0,"barCd":0,"use":false,"available":false},"hit":{"healMultiplier":0.3,"stunTime":100,"cd":130}},"msrR":{"mainData":{"hp":20,"resistance":0,"speed":0.1,"rolesPool":["sciC","sciB","sciA"]},"ratvoice":{"xp":0,"cd":0,"barCd":0,"use":false,"available":false},"ratmorph":{"xp":0,"cd":0,"barCd":0,"use":false,"available":false},"ratstage":{"xp":0,"cd":0,"barCd":0,"use":false,"available":false},"killsHeal":{"sci":{"hp":4,"points":5},"csg":{"hp":6,"points":7},"gi":{"hp":10,"points":11},"other":{"hp":3,"points":2}},"stagePoints":[15,20],"pointsForMorph":1,"ratSee":[{"maxDistance":20,"radius":0.5},{"maxDistance":30,"radius":1},{"maxDistance":40,"radius":2}],"stagesTimes":{"sci":{"0":1000,"1":900,"2":800},"rat":{"0":600,"1":1200,"2":1600}},"resistance":{"0":1,"1":2,"2":2},"speed":{"0":0.1,"1":0.11,"2":0.12},"hit":{"healMultiplier":0,"cd":{"0":65,"1":55,"2":50},"damage":{"0":4,"1":6,"2":8},"playersRadius":10,"playerTime":7}},"msrD":{"mainData":{"hp":60,"resistance":1,"speed":0.1,"ambTime":400,"damage":6},"dash":{"xp":0.5,"down":true,"minXp":0.1,"cd":200,"barCd":100,"hintTimer":0,"use":false,"motion":[4,0.4,4],"speed":0.02,"radius":4,"available":false,"timer":30,"ready":false,"dashRegistrTime":15,"dashRegistrPlayers":[]},"chitin":{"xp":20,"down":false,"cd":200,"barCd":100,"use":false,"available":false,"active":false,"resistance":2,"timer":180},"metka":{"xp":25,"down":false,"cd":200,"barCd":100,"use":false,"available":false,"active":false,"time":350,"playersCount":3},"hit":{"healMultiplier":0.4,"stunTime":100,"cd":150,"playersRadius":10,"playerTime":10}},"msrG":{"mainData":{"hp":40,"resistance":1,"speed":0.1,"ambTime":400,"respawnTime":4000},"attraction":{"xp":0.2,"down":true,"minXp":4,"cd":70,"barCd":70,"hintTimer":0,"use":false,"available":false,"radius":7,"timer":0,"takingHP":0.01},"invisibility":{"xp":0.3,"down":true,"minXp":0.2,"cd":200,"hintTimer":0,"barCd":0,"use":false,"available":false,"speed":0.3},"pit":{"xp":12,"down":false,"minXp":12,"cd":70,"barCd":70,"use":false,"available":false,"radius":100,"slowness":{"robot":5.9,"other":4},"addXp":0.2,"ambTime":0,"liveTime":1200},"hit":{"cd":500}},"sci":{"stamina":{"add":0.5,"minus":0.2,"size":50,"freeze_time":10},"inventorySize":31,"sodaTime":300},"csgD":{"stamina":{"add":0.2,"minus":0.5,"size":60,"freeze_time":30},"inventorySize":31,"sodaTime":300},"gi":{"stamina":{"add":0.2,"minus":0.5,"size":60,"freeze_time":30},"spawnTime":16000,"groupSize":4,"inventorySize":31,"sodaTime":300},"csgG":{"stamina":{"add":0.2,"minus":0.5,"size":80,"freeze_time":30},"virusDamageCp2Buff":1,"spawnTime":22000,"groupSize":5,"inventorySize":31,"sodaTime":300},"csgB":{"stamina":{"add":0.1,"minus":0.5,"size":46,"freeze_time":30},"inventorySize":31,"sodaTime":300},"zombie":{"stamina":{"add":0.1,"minus":0.2,"size":100,"freeze_time":50},"playerCd":200,"zombieCd":200,"damageHand":3},"msrVc":{"damage":2,"resistance":0,"maxCount":4,"hit":{"cd":100}}}}')
+
+        let roles = [
+            {
+                id: 'sci',
+                name: 'Специалист</br>(A, B, C)',
+                type: 'Основной класс',
+                icon: '<img src="textures/rolesicons/sci.png" alt="Специалист">',
+                colorClass: 'color-sci',
+                tagClass: 'tag-sci',
+                description: 'Специалисты - различные рабочие в компании Thalcore, статус и уровень доступа зависит от класса специалиста, классу С и В изначально доступна ключ-карта 1 уровня, классу A - 2 уровня.</br></br>'+
+                'Каждому Специалисту может выпасть дополнительная роль в виде TC-21 (Вируса) или TC-22 (Крысы). (Подробнее об этих ролях на соответствующих страницах)</br></br>'+
+                "В комплексе осталось очень много полезных предметов. Карты нужны для открытия дверей; ключи — для активации панелей; монтировка, изолента и предохранитель — для починки аварийного питания; материалы — для крафтов.</br>Определённые типы предметов могут появляться как по всему комплексу, так и только в определённых видах локаций.</br>При взаимодействии с блоком, который требует предмет, вам высветится уведомление с нужным предметом. </br></br>"+
+                'У Специалиста без доп. роли главная игровая цель - сбежать из комплекса.</br>'+
+                'Чтобы покинуть комплекс, нужно восстановить аварийное питание или работу реактора (восстановить реактор могут только оперативники Thalcore), а затем активировать панель управления администрации или охраны комплекса с помощью соответствующего ключа.</br></br>На этаже управления реактором (4-й этаж) расположен щиток аварийного питания (см. расположение на миникарте). Для открытия щитка потребуется монтировка. Для первоначального ремонта понадобится изолента, а затем — 2 предохранителя.</br>Починка аварийного питания активирует интерактивные панели, необходимые для побега. Однако если реактор уже починен, ремонт аварийного питания не требуется, так как основное питание уже восстановлено.</br>Ремонт аварийного питания также восстанавливает работу реактора, но он всё ещё может взорваться. Помогайте оперативникам Thalcore искать предметы, необходимые для починки реактора (очиститель труб и ключ от реактора)</br></br>Если вы активировали панель администрации комплекса, то, имея ключ-карту 5 уровня, вы можете пройти к выходу А и сбежать. Активация панели управления охраной комплекса соответственно даёт доступ к выходу В. </br></br>Выход С открывается со временем игры — по прибытии оперативников Blackvein. Они могут зайти с двух разных сторон; через ту сторону, которую они откроют, и можно сбежать (с ключ-картой 4 уровня). Однако это может быть опасно из-за оперативников Blackvein на пути. (расположение выходов см. по миникарте)</br></br>'+
+                'Оперативникам Thalcore (группа Delta-9, Gamma-11) выдана задача устранить определенный класс Специалистов, они будут стремиться проверить ваш класс и немедленно устранят вас при совпадении класса. На карте можно найти Таблетки, которые изменят ваш класс на тот, который не является целью оперативников Thalcore. Все Специалисты это единая роль - убийство Специалистов других классов будет считаться за френдли-фаер.</br></br>'+
+                'Специалисты класса A способны восстановить протоколы содержания (законтеймить) TC-177 (Деда), для этого нужно восстановить 3 генератора частот (см. на миникарте) и активировать панель генератора (см. на миникарте).'
+                ,
+                abilities: [
+                    {
+                        icon: '<img src="textures/skillicons/craft_homemade_knife.png" alt="Создание средств самообороны">',
+                        name: 'Создание средств самообороны',
+                        desc: 'С помощью верстаков, расположеных на складах, можно создавать различные средства самообороны, которые помогут вам справляться с Зомби и другими опасностями.',
+                        configKey: ''
+                    },
+                    {
+                        icon: '<img src="textures/skillicons/telephone_handset.png" alt="Связь по стационарным телефонам">',
+                        name: 'Связь по стационарным телефонам',
+                        desc: 'Возле важных мест для совершения побега расположены стационарные телефоны, по которым можно связываться на расстоянии (расположение см. по миникарте).',
+                        configKey: ''
+                    },
+                ],
+                tags: ["Собирательство", "Выживание", "Побег", "Командная работа"]
+            },
+            {
+                id: 'csgD',
+                name: 'Оперативник Delta-9',
+                type: 'Оперативник Thalcore',
+                icon: '<img src="textures/rolesicons/prototype.sig5.png" alt="Специалист">',
+                colorClass: 'color-csgD',
+                tagClass: 'tag-csgD',
+                description: 'Оперативник Delta-9 - участник оперативной группы Thalcore, направленной на выполнение задач в экстренных условиях.</br>Ваша задача: восстановить реактор, устранить Специалистов определенного класса (проверка класса с помощью планшета), зачистить комплекс от обьектов Thalcore, защитить комплекс от террористической группировки Blackvein, предотвратить похищение обьекта, важного компании.</br></br>'+
+                'Чтобы восстановить работу реактора:</br>'+
+                '- Восстановите 4 панели управления давлением труб (см. на миникарте)</br>'+
+                '- Установите 3 очистителя труб в Отсеке отходов (см. на миникарте)</br>'+
+                '- Активируете панель в комнате управления реактором (см. на миникарте) с помощью ключа от реактора.</br></br>'+
+                'Террористическая группировка Blackvein охотится либо за TC-1 (Обелиском), либо за TC-70 (Коробкой). Не позвольте им выкрасть обьект из комплекса.'
+                ,
+                abilities: [
+                    {
+                        icon: '<img src="textures/skillicons/purifier.png" alt="Очистители для труб">',
+                        name: 'Очистители для труб',
+                        desc: 'Очистители обычно появляются на складах. Их могут находить Специалисты, наличие очистителя у Специалиста можно проверить с помощью планшета. Нужен для починки реактора.',
+                        configKey: ''
+                    },
+                    {
+                        icon: '<img src="textures/skillicons/keyreactor.png" alt="Ключ: Реактор">',
+                        name: 'Ключ: Реактор',
+                        desc: 'Ключ от реактора нужен, чтобы активировать финальную панель и восстановить реактор. Его могут найти специалисты, наличие ключа у Специалиста можно проверить с помощью планшета.',
+                        configKey: ''
+                    },
+                ],
+                tags: ["Зачистка", "Удержание", "Командная работа"]
+            },
+            {
+                id: 'csgG',
+                name: 'Оперативник Gamma-11',
+                type: 'Оперативник Thalcore',
+                icon: '<img src="textures/rolesicons/prototype.cp2.png" alt="Оперативник Gamma-11">',
+                colorClass: 'color-csgG',
+                tagClass: 'tag-csgG',
+                description: 'Оперативник Gamma-11 - участник оперативной группы Thalcore, направленной на борьбу с TC-21 (Вирусом) и предотвращения дальнейшего заражения.</br>Ваша задача: устранить обьект TC-21 (Вирус) и его приспешников, очистить комплекс от коррозии, вылечить всех зараженных сотрудников.</br></br>'+
+                'Группы Gamma-11 и Delta-9 являются дружественными группами и могут обьединяться против террористической группы Blackvein.</br></br>'+
+                'С помощью планшета можно проверить заражен ли сотрудник. Вылечить его можно с помощью инъектора, если сотрудник при вкалывании вакцины не заражен, его здоровье уменьшиться в 2 раза.</br></br>'+
+                'Коррозия может быть на полу (в виде бомбы), на стене, на трупе. У вас есть противогаз, который защищает вас от заражения. '+
+                'Ваше оружие имеет дополнительный урон по TC-21 (Вирусу) и его приспешникам.</br></br>'+
+                'Вы можете восстанавливать реактор, также как и группа Delta-9, при желании.'
+                ,
+                abilities: [
+                    {
+                        icon: '<img src="textures/skillicons/injector.png" alt="Инъектор">',
+                        name: 'Инъектор',
+                        desc: 'Инъектор способен излечивать сотрудников от заражения, а также убирать все виды коррозии.',
+                        configKey: ''
+                    }
+                ],
+                tags: ["Зачистка", "Спасение", "Узкая направленность", "Скорострельность", "Командная работа"]
+            },
+            {
+                id: 'gi',
+                name: 'Оперативник Blackvein',
+                type: 'Оперативник террористической группировки Blackvein',
+                icon: '<img src="textures/rolesicons/prototype.kalak18c.png" alt="Оперативник Blackvein">',
+                colorClass: 'color-gi',
+                tagClass: 'tag-gi',
+                description: 'Оперативник Blackvein - участник террористической группы, которая устроила погром в комплексе и желает выкрасть один из обьектов Thalcore.</br>Ваша задача: пробраться в комплекс, спуститься на 3 этаж, взять определенный обьект (информация в планшете) и вернуться с ним в машину.</br></br>'+
+                'Нужно действовать аккуратно, ведь оперативников Thalcore предупредили о желании Blackvein выкрасть один из обьектов.</br></br>'+
+                'В планшете указан класс Специалистов, который нужно вывести на улицу. Остальных Специалистов можно устаранять или пощадить.</br></br>'+
+                'Если первая группа не справилась со своей задачей и была полностью уничтожена, то через время приедет еще одна группа.'
+                ,
+                abilities: [
+                    {
+                        icon: '<img src="textures/skillicons/bank_romb.png" alt="TC-1 (Обелиск) в банке">',
+                        name: 'TC-1 (Обелиск) в банке',
+                        desc: 'Один из обьектов, который может стать целью Blackvein. Издает странный звук.',
+                        configKey: ''
+                    },
+                    {
+                        icon: '<img src="textures/skillicons/box.png" alt="TC-70 (Коробка)">',
+                        name: 'TC-70 (Коробка)',
+                        desc: 'Один из обьектов, который может стать целью Blackvein.',
+                        configKey: ''
+                    },
+                ],
+                tags: ["Захват", "Агрессия", "Операция"]
+            },
+            {
+                id: 'msrD',
+                name: 'TC-67 (Дракон)',
+                type: 'Обьект Thalcore',
+                icon: '<img src="textures/rolesicons/msrD.png" alt="Дракон">',
+                colorClass: 'color-warrior',
+                tagClass: 'tag-warrior',
+                description: 'TC-67 (Дракон) - Обьект Thalcore, использующий вентиляции для передвижения. Bаша цель - убить всех людей в комплексе.</br></br>Силен против неповоротливых противников и в неожиданных одиночных нападениях.</br>Способен вылечиться с малого количества здоровья, если наносить частые удары и убегать.</br></br>Играйте с командой, чтобы противодействовать группам людей.',
+                abilities: [
+                    {
+                        icon: '<img src="textures/skillicons/dash.png" alt="Рывок">',
+                        name: 'Рывок',
+                        desc: 'При зажатии клавиши, вы начнете накапливать рывок, после этого дракон совершит быстрый рывок вперед и оглушит всех игроков поблизости.',
+                        configKey: 'dash'
+                    },
+                    {
+                        icon: '<img src="textures/skillicons/chitin.png" alt="Хитиновая защита">',
+                        name: 'Хитиновая защита',
+                        desc: 'Увеличивает сопротивляемость урону.',
+                        configKey: 'chitin'
+                    },
+                    {
+                        icon: '<img src="textures/skillicons/metka.png" alt="Выцеливание жертв">',
+                        name: 'Выцеливание жертв',
+                        desc: 'Помечает ближайших игроков с малым количеством здоровья.',
+                        configKey: 'metka'
+                    }
+                ],
+                tags: ['Одиночные убийства', 'Выцеливание жертвы', 'Манёвренность', 'Командная игра']
+            },
+            {
+                id: 'msrG',
+                name: 'TC-177 (Дед)',
+                type: 'Обьект Thalcore',
+                icon: '<img src="textures/rolesicons/msrG.png" alt="Дед">',
+                colorClass: 'color-mage',
+                tagClass: 'tag-mage',
+                description: 'TC-177 (Дед) - Обьект Thalcore, вышедший из другого измерения, имеет неосязаемость и пониженную гравитацию. Bаша цель - убить всех людей в комплексе.</br></br>'+
+                'Атака - объект погружает игрока в свое измерение, с 4 проходами, 2 из них ведут на свободу, остальные - убивают. При атаке Защитного Робота он зависает в консоли на определенное время.</br></br>'+
+                'Вы бессмертны, но протоколы вашего содержания могут перезагрузить (законтеймить) и вы будете мгновенно устранены. Пытайтесь мешать чинить генераторы частот (см. на миникарте).</br></br>'+
+                'Чтобы восстанавливать энергию, вам нужно атаковать игроков и использовать замедляющие ямы.',
+                abilities: [
+                    { icon: '', name: 'Пониженная гравитация', desc: 'Пассивная способность' },
+                    {
+                        icon: '<img src="textures/skillicons/invisibility.png" alt="Исчезновение">',
+                        name: 'Исчезновение',
+                        desc: 'При зажатии клавиши, вы станете невидимым и увеличите свою скорость.',
+                        configKey: 'invisibility'
+                    },
+                    {
+                        icon: '<img src="textures/skillicons/attraction.png" alt="Поглощение жизни">',
+                        name: 'Поглощение жизни',
+                        desc: 'При зажатии клавиши, вы начнете притягивать всех игроков по близости к себе и забирать у них здоровье.',
+                        configKey: 'attraction'
+                    },
+                    {
+                        icon: '<img src="textures/skillicons/pit.png" alt="Замедляющая яма">',
+                        name: 'Замедляющая яма',
+                        desc: 'Вы устанавливаете яму, которая замедляет всех кто проходит через нее и дает вам энергию за каждого игрока на яме.',
+                        configKey: 'pit'
+                    }
+                ],
+                tags: ['Мгновенная смерть', 'Медлительный', 'Неосязаемый', 'Перерождение']
+            },
+            {
+                id: 'msrR',
+                name: 'TC-22 (Крыса)',
+                type: 'Обьект Thalcore',
+                icon: '<img src="textures/rolesicons/msrR.png" alt="Дед">',
+                colorClass: 'color-rat',
+                tagClass: 'tag-rat',
+                description: 'TC-22 (Крыса) - Обьект Thalcore, дополнительная роль к основной роли Специалиста. Перемещение по вентиляциям. Bаша цель - убить всех людей в комплексе.'
+                +'</br></br> Вы являетесь предателем и не должны раскрывать свою роль. Кооперируйтесь с остальными обьектами и повышайте свою стадию через убийства, превращения.'
+                ,
+                abilities: [
+                    { icon: '<img src="textures/skillicons/ratstage.png" alt="Эволюция">', name: 'Эволюция', desc: 'Развитие крысы по стадиям. Время и требования показаны для каждой стадии.', configKey: 'ratstage' },
+                    { icon: '<img src="textures/skillicons/ratmorph.png" alt="Превращение в крысу">', name: 'Превращение в крысу', desc: 'Параметры превращения и требования к морфу.', configKey: 'ratmorph' },
+                    { icon: '<img src="textures/skillicons/ratvoice.png" alt="Связь с обьектами">', name: 'Связь с обьектами', desc: 'Вы попадаете в группу войсчата со всеми обьектами, при использовании данной способности остальные игроки не будут слышать вас в войсчате.', configKey: 'ratvoice' },
+                    { icon: '', name: 'Крысиное зрение', desc: 'Пассивная способность, позволяющая видеть игроков сквозь стены в форме крысы.', configKey: 'ratsee' },
+                    { icon: '', name: 'Токсичность от удара', desc: 'При ударе игрок получает дополнительные эффект кровотечения, действие которого зависит от стадии.', configKey: 'rattoxic' }
+                ],
+                tags: ['Развитие', 'Манёвренность', 'Токсичность', 'Выживание']
+            },
+            {
+                id: 'msrV',
+                name: 'TC-21 (Вирус)',
+                type: 'Обьект Thalcore',
+                icon: '<img src="textures/rolesicons/msrV.png" alt="Вирус">',
+                colorClass: 'color-virus',
+                tagClass: 'tag-virus',
+                description: 'TC-21 (Вирус) - Обьект Thalcore, дополнительная роль к основной роли Специалиста. Bаша цель - убить всех людей в комплексе, распространить заражение.</br></br>'+
+                ' Вы являетесь предателем и не должны раскрывать свою роль. Ищите по карте трупы или совершайте одиночные убийства и незаметно заражайте их, после появления первых приспешников можно начать собираться отрядом обьектов для вашей безопасности.'+
+                '</br></br>Лучше всего создать логово, где на определенной территории будет много настенной коррозии, которая дает усиление вам и всем приспешникам (ВирусБафф). При взаймодествии с настенной коррозией вы или ваши приспешники могут восстановить немного здоровья и получить небольшой бафф скорости.'
+                ,
+                abilities: [
+                    { icon: '<img src="textures/skillicons/virusstage.png" alt="Эволюция">', name: 'Эволюция', desc: 'Шкала энергии у TC-21 (Вируса) заполняется для прогрессии на новую стадию. Каждая стадия повышает сопротивление урону и открывает новый вид заражения. </br>На 4 стадии вы принимаете финальную форму и разблокируете новую способность "Захват оружия".', configKey: 'virusstage' },
+                    { icon: '<img src="textures/skillicons/infection.png" alt="Заражение">', name: 'Заражение', desc: 'Заражайте комплекс, чтобы прокачивать свою стадию. Изначально, доступно только заражение трупов, на новых стадиях открываются новые виды заражения.', configKey: 'infection' },
+                    { icon: '<img src="textures/skillicons/virusvoice.png" alt="Связь с обьектами">', name: 'Связь с обьектами', desc: 'Вы попадаете в группу войсчата со всеми обьектами, при использовании данной способности остальные игроки не будут слышать вас в войсчате. Доступно с 1 по 3 стадию.', configKey: 'virusvoice' },
+                    { icon: '<img src="textures/skillicons/interception.png" alt="Захват оружия">', name: 'Захват оружия (4 стадия)', desc: 'При использовании на игроке вы выбросите предмет из его главной руки и отбросите его.</br>На 4-ой стадии эта способность появляется вместо "Связи с обьектами".', configKey: 'interception' },
+                    { icon: '<img src="textures/skillicons/virusbuff.png" alt="Усиление от коррозии (ВирусБафф)">', name: 'Усиление от коррозии (ВирусБафф)', desc: 'Заражение стен коррозией, которое открывается на 2 стадии, дает добавочное сопротивление вам и всем вашим приспешникам в радиусе действия усиления.', configKey: 'virusbuff' }
+                ],
+                tags: ['Развитие', 'Управление', 'Заражение', 'Аккуратность']
+            },
+            {
+                id: 'robot',
+                name: 'Защитный робот',
+                type: 'Робот Thalcore',
+                icon: '<img src="textures/rolesicons/robot.png" alt="Робот">',
+                colorClass: 'color-robot',
+                tagClass: 'tag-robot',
+                description: 'Защитный робот - одна из систем безопасности комплекса.'+
+                '</br></br>Атака - Робот совершает рывок вперед и оглушает всех игроков в площади конуса (2 блока, угол 160 г.) от взляда робота до рывка.'+
+                '</br></br>Робот восстанавливает энергию с помощью зарядных станций расположенных на карте. Имеет 3 уровень допуска без модуля. Можно восстанавливать здоровье с помощью Ремонтного набора.'+
+                '</br></br>Слаб против манёвренных противников и электрического эффекта. Оглушение от оружий не действует на Робота.'
+                ,
+                abilities: [
+                    { icon: '<img src="textures/skillicons/taran.png" alt="Таран">', name: 'Таран', desc: 'Робот начинает бежать вперед до отжатия клавиши, при отжатии клавиши робот совершает удар, который отталкивает сильнее обычного. Если у вас перезаряжается удар, то при окончании тарана удара не будет.', configKey: 'taran' },
+                    { icon: '<img src="textures/skillicons/juggernaut.png" alt="Джаггернаут">', name: 'Джаггернаут', desc: 'Робот крутится, наносит урон и оглушение всем игрокам поблизости.', configKey: 'juggernaut' },
+                    { icon: '<img src="textures/skillicons/shield.png" alt="Щит">', name: 'Щит', desc: 'Подавляет весь входящий урон взамен на энергию. Количество снятия энергии зависит от количества урона и определяется коэффициентом снятия энергии от урона.', configKey: 'shield' },
+                ],
+                tags: ['Танк', 'Массовый урон', 'Выполнение задач', "Неповоротливость"]
+            },
+            {
+                id: 'zombie',
+                name: 'Зомби',
+                type: 'Нейтральный класс',
+                icon: '<img src="textures/rolesicons/zombie.png" alt="Зомби">',
+                colorClass: 'color-zombie',
+                tagClass: 'tag-zombie',
+                description: 'Зомби - игра за Зомби сделана, чтобы не скучать после смерти.</br></br>Статы показаны за зомби-игрока, не нпс!',
+                abilities: [
+                ],
+                tags: ["Медленный", "Кровожадный"]
+            }
+        ];
+
+        function listinit() {
+            var stageKeys = ['0', '1', '2', "3"];
+            var stageLabels = ['I стадия', 'II стадия', 'III стадия', "IV стадия"];
+
+            var maxStats = getMaxStats()
+
+            var maxHp = maxStats.maxHp
+            var maxDamage = maxStats.maxDamage
+            var maxResistance = maxStats.maxResistance
+            var maxHitCd = maxStats.maxHitCd
+            var maxHitStunTime = maxStats.maxHitStunTime
+            var maxHealMultiplier = maxStats.maxHealMultiplier
+
+            roles.forEach(role => {
+                let arr = [];
+
+                if(role.id == "zombie" || role.id == "sci" || role.id.startsWith("csg") || role.id == "gi") {
+                    if(role.id != "zombie") arr.push({ label: 'Здоровье', value: 20, percent: (20 / maxHp) * 100, fill: 'fill-green' })
+                
+                    var staminaStats = ["add", "minus", "size", "freeze_time"]
+                    var staminaStatsNames = ["Восстановление", "Трата", "Обьем", "Время остановки"]
+                    arr.push({ label: 'Характеристики стамины', stages: staminaStats.map(function(stage, index) { return { label: staminaStatsNames[index], value: stage == "freeze_time" ? (config.roles[role.id].stamina[stage]/20) + ' сек.' : config.roles[role.id].stamina[stage] + '' }; }).filter(function(v) { return v !== null; }) });
+                
+                    if(role.id == "zombie") {
+                        arr.push({ label: 'Здоровье', stages: [
+                            { label: '1 уровень', value: 15},
+                            { label: '2 уровень', value: 25},
+                            { label: '3 уровень', value: 30}
+                        ] });
+                        arr.push({ label: 'Урон от руки (1 уровень)', value: config.roles[role.id].damageHand, percent: (config.roles[role.id].damageHand / maxDamage) * 100, fill: 'fill-red' })
+                        arr.push({ label: 'Кровотечение удара от руки (1 уровень)', stages: [
+                            { label: 'Длительность', value: (config.bleedingsData["zombie_lvl1"].time / 20) + ' сек.'},
+                            { label: 'Интервал', value: (config.bleedingsData["zombie_lvl1"].interval / 20) + ' сек.' },
+                            { label: 'Урон', value: config.bleedingsData["zombie_lvl1"].damage }
+                        ] });
+                    }
+
+                    if(role.id == "csgG" || role.id == "gi") {
+                        arr.push({ label: 'Максимальный размер группы.', value: config.roles[role.id].groupSize+" игроков. "+(role.id == "csgG" ? "<span class='color-gray'>(+1 игрок за 2 приспешника)</span>" : "")+"", percent: 100, fill: 'fill-yellow' })
+                        if(role.id == "csgG") arr.push({ label: 'Дополнительный урон от оружия по TC-21 (Вирусу) и его приспешникам.', value: config.roles["csgG"].virusDamageCp2Buff, percent: 100, fill: 'fill-red' })
+                        arr.push({ label: 'Время появления.', value: (config.roles[role.id].spawnTime/20/60).toFixed(1)+" мин.", percent: 100, fill: 'fill-gray' })
+                    }
+                }
+
+                if(role.id.startsWith("msr") || role.id == "robot") {
+                    let cfg = config.roles[role.id]
+
+                    if(cfg["mainData"] != undefined) {
+                        if(cfg["mainData"].hp != undefined) {
+                            if(role.id == "msrV") {
+                                let vhpnames = ["Обычное", "Последняя стадия"]
+                                arr.push({ label: 'Здоровье', stages: ['default', 'laststage'].map(function(stage, index) { return cfg.mainData.hp === undefined ? null : { label: vhpnames[index], value: (index == 0 ? 20 : cfg.mainData.hp) + '' }; }).filter(function(v) { return v !== null; }) });
+                            } else {
+                                arr.push({ label: 'Здоровье', value: cfg["mainData"].hp, percent: (cfg["mainData"].hp / maxHp) * 100, fill: 'fill-green' })
+                            }
+                        }
+                        
+                        if(cfg["mainData"].damage != undefined) arr.push({ label: (role.id == "msrV" ? 'Урон (4 стадия)' : 'Урон'), value: cfg["mainData"].damage, percent: (cfg["mainData"].damage / maxDamage) * 100, fill: 'fill-red' })
+                        if(cfg["mainData"].chargeXpTick != undefined) arr.push({ label: "Восстановление энергии за секунду на зарядной станции.", value: (cfg["mainData"].chargeXpTick*20), percent: 100, fill: 'fill-teal' })
+
+
+                        if(role.id != "msrR" && role.id != "msrV") {
+                            if(cfg["mainData"].resistance != undefined) arr.push({ label: (role.id == "msrV" ? 'Сопротивляемость (4 стадия)' : 'Сопротивляемость'), value: (cfg["mainData"].resistance+1), percent: ((cfg["mainData"].resistance+1) / (maxResistance+1)) * 100, fill: 'fill-purple' })
+                        }
+
+                        if(role.id == "msrV") {
+                                arr.push({ label: 'Максимальное количество приспешников', value: config.roles.msrVc.maxCount });
+                                arr.push({ label: 'Сопротивление по стадиям', stages: stageKeys.map(function(stage, index) { return cfg.mainData.hp === undefined ? null : { label: stageLabels[index], value: index+ '' }; }).filter(function(v) { return v !== null; }) });
+                        }
+
+                        if(cfg["mainData"].respawnTime != undefined) arr.push({ label: (role.id == "msrV" ? 'Время перерождения (4 стадия)' : 'Время перерождения'), value: (cfg["mainData"].respawnTime/20/60).toFixed(2)+" мин.", percent: 100, fill: 'fill-gray' })
+
+                        if(cfg.hit != undefined) {
+                            if(role.id != "msrR") {
+                                if(cfg.hit.cd != undefined) {
+                                    if(role.id == "msrD" || role.id == "msrR") {
+                                        arr.push({ label: (role.id == "msrV" ? 'Перезарядка удара (4 стадия)' : 'Перезарядка удара'), value: (cfg.hit.cd / 20)+" сек. <span class='color-gray'>(-"+(cfg.hit.playerTime/20)+" сек. за каждого игрока в радиусе "+cfg.hit.playersRadius+")</span>", percent: (cfg.hit.cd / maxHitCd) * 100, fill: "fill-gray" })
+                                    } else {
+                                        arr.push({ label: (role.id == "msrV" ? 'Перезарядка удара (4 стадия)' : 'Перезарядка удара'), value: (cfg.hit.cd / 20)+" сек.", percent: (cfg.hit.cd / maxHitCd) * 100, fill: "fill-gray" })
+                                    }
+                                }
+                            }
+
+                            if(cfg.hit.stunTime != undefined) {
+                                arr.push({ label: (role.id == "msrV" ? 'Оглушение от удара (4 стадия)' : 'Оглушение от удара'), value: (cfg.hit.stunTime / 20)+" сек.", percent: (cfg.hit.stunTime / maxHitStunTime) * 100, fill: "fill-orange" })
+                            }
+                        }
+
+
+                        if(role.id == "msrD" || role.id == "msrV") {
+                            arr.push({ label: (role.id == "msrV" ? 'Коэффициент востановления здоровья с удара (4 стадия)' : 'Коэффициент востановления здоровья с удара'), value: cfg.hit.healMultiplier, percent: (cfg.hit.healMultiplier/maxHealMultiplier)*100, fill: 'fill-green' })
+                        }
+
+                        if(role.id == "msrG") {
+                            arr.push({ label: 'Получение энергии за нахождение в измерении', value: config.dimension.giveMsrGXp, percent: 100, fill: 'fill-teal' })
+                            arr.push({ label: 'Получение энергии за смерть в измерении', value: config.dimension.giveMsrGXpDeath, percent: 100, fill: 'fill-teal' })
+                            arr.push({ label: 'Время зависания Защитного Робота при атаке', value: (config.roles.robot.mainData["shockMsrGTime"]/20)+" сек.", percent: 100, fill: 'fill-gray' })
+                        }
+                    }
+                }
+
+                if (role.id === 'msrR') {
+                    var ratCfg = config.roles.msrR;
+                    function stageStat(label, values, suffix, fill, description) {
+                        if (!values || typeof values !== 'object') return;
+                        var stageValues = stageKeys.map(function(stage, index) {
+                            if (values[stage] === undefined) return null;
+
+                            let valuest = values[stage];
+
+                            if(values == ratCfg.resistance) {
+                                valuest = values[stage] + 1;
+                            }
+
+                            if(values == ratCfg.stagesTimes.rat || values == ratCfg.hit.cd) {
+                                valuest = values[stage] / 20;
+                            }
+
+                            return {
+                                label: stageLabels[index],
+                                value: valuest + (suffix || '')
+                            };
+                        }).filter(function(v) { return v !== null; });
+                        if (stageValues.length) arr.push({ label: label, stages: stageValues, fill: fill || 'fill-gray', description: description || '' });
+                    }
+                    stageStat('Скорость в форме крысы', ratCfg.speed, '', 'fill-teal');
+                    stageStat('Сопротивляемость в форме крысы', ratCfg.resistance, '', 'fill-purple');
+
+                    // Общее описание перезарядки удара — отображается под всеми стадиями.
+                    var ratHitCooldownDescription = "(-"+(ratCfg.hit.playerTime/20)+" сек. за каждого игрока в радиусе "+ratCfg.hit.playersRadius+")";
+                    stageStat('Перезарядка удара в форме крысы', ratCfg.hit.cd, ' сек.', 'fill-gray', ratHitCooldownDescription);
+
+                    stageStat('Урон удара в форме крысы', ratCfg.hit && ratCfg.hit.damage, '', 'fill-red');
+
+                    if (ratCfg.stagesTimes && ratCfg.stagesTimes.rat) {
+                        stageStat('Длительность превращения', ratCfg.stagesTimes.rat, ' сек.', 'fill-orange');
+                    }
+
+                    var roleLabels = ["Специалист", "Оперативник Thalcore", "Оперативник Blackvein", "Остальные роли"]
+                    arr.push({ label: 'Восстановление здоровья за убийства', stages: ['sci','csg','gi', 'other'].map(function(stage, index) { return ratCfg.killsHeal[stage].hp === undefined ? null : { label: roleLabels[index], value: ratCfg.killsHeal[stage].hp + '' }; }).filter(function(v) { return v !== null; }) });
+                }
+
+                role.stats = arr;
+            });
+        }
+
+        function getAbilityStats(role, ability) {
+            if (!ability.configKey) return [];
+
+            let cfg = config.roles[role.id];
+            if (!cfg) return [];
+
+            let stats = [];
+
+            if (role.id === 'msrR' || role.id === 'msrV') {
+                var stageLabels = ['I стадия', 'II стадия', 'III стадия', 'IV стадия'];
+                var stageStats = [];
+                if (ability.configKey === 'ratstage') {
+                    if (cfg.stagePoints) stageStats.push({ label: 'Очки для перехода на новую стадию', stages: cfg.stagePoints.map(function(value, index) { return { label: stageLabels[(index+1)] || ('Стадия ' + (index + 1)), value: value }; }) });
+                
+                    var roleLabels = ["Специалист", "Оперативник Thalcore", "Оперативник Blackvein", "Остальные роли"]
+                    stageStats.push({ label: 'Получение очков стадии за убийство', stages: ['sci','csg','gi', 'other'].map(function(stage, index) { return cfg.killsHeal[stage].points === undefined ? null : { label: roleLabels[index], value: cfg.killsHeal[stage].points + '' }; }).filter(function(v) { return v !== null; }) });
+                
+                } else if (ability.configKey === 'ratmorph') {
+                    var times = cfg.stagesTimes && cfg.stagesTimes.rat;
+                    if (times) stageStats.push({ label: 'Длительность превращения', stages: ['0','1','2'].map(function(stage, index) { return times[stage] === undefined ? null : { label: stageLabels[index], value: (times[stage] / 20).toFixed(1) + ' сек.' }; }).filter(function(v) { return v !== null; }) });
+                    if (times) stageStats.push({ label: 'Перезарядка превращения', stages: ['0','1','2'].map(function(stage, index) { return cfg.stagesTimes.sci[stage] === undefined ? null : { label: stageLabels[index], value: (cfg.stagesTimes.sci[stage] / 20).toFixed(1) + ' сек.' }; }).filter(function(v) { return v !== null; }) });
+                    if (cfg.pointsForMorph !== undefined) stageStats.push({ label: 'Очки стадии за превращение', value: cfg.pointsForMorph });
+                } else if(ability.configKey === 'ratsee') {
+                    if (cfg.ratSee) {
+                        stageStats.push({ label: 'Обнаружение по стадиям', stages: ['0','1','2'].map(function(stage, index) {
+                            var data = cfg.ratSee[stage];
+                            return data ? { label: stageLabels[index], value: 'Дальность ' + data.maxDistance + ' / Макс. отклонение взгляда от игрока ' + data.radius } : null;
+                        }).filter(function(v) { return v !== null; }), fill: 'fill-teal' });
+                    }
+                } else if(ability.configKey === 'rattoxic') {
+                    if (config.bleedingsData.rat) {
+                        stageStats.push({ label: 'Токсичность от удара по стадиям', stages: ['0','1','2'].map(function(data, index) {
+                            return { label: stageLabels[index] || ('Стадия ' + (index + 1)), value: 'Длительность ' + (config.bleedingsData.rat[data].time/20) + ' сек. • интервал ' + (config.bleedingsData.rat[data].interval/20) + ' сек. • урон ' + config.bleedingsData.rat[data].damage}; }), fill: 'fill-green' });
+                    }
+                } else if(ability.configKey === 'infection') {
+                    var infs = ['Заражение трупа','Заражение стены (коррозия)','Заражение пола (бомба)']
+                    var infsxp = [17, 10, 10]
+                    
+                    stageStats.push({ label: 'Получение очков стадии', stages: infs.map(function(stage, index) { return infsxp[index] === undefined ? null : { label: stage, value: infsxp[index] + ' ('+(infsxp[index]/46).toFixed(1)*100+"% от всей шкалы)" }; }).filter(function(v) { return v !== null; }) });
+
+                    var infection = ["Заражение трупов, которые через время становятся преспешниками.", "Заражение стен, вы устанавливаете кокон, который дает ВирусБафф.", "Заражение пола, вы устанавливаете бомбу, которая заражает всех поблизости, если на неё наступить.", "4"]
+                    stageStats.push({ label: 'Открытие нового способа заражения', stages: ['0','1','2'].map(function(stage, index) { return infection[index] === undefined ? null : { label: stageLabels[index], value: infection[index] + '' }; }).filter(function(v) { return v !== null; }) });
+
+                    var infcds = [(400/20)+" сек.", (700/20)+" сек.", (1200/20)+" сек."]
+                    stageStats.push({ label: 'Перезарядка разных видов заражения', stages: infs.map(function(stage, index) { return stage === undefined ? null : { label: stage, value: infcds[index] + '' }; }).filter(function(v) { return v !== null; }) });
+                    stageStats.push({
+                        label: "Радиус заражения от распыления (бомбы)",
+                        value: config.roles.msrV.mainData.infectionBoomRadius
+                    });
+                    stageStats.push({
+                        label: "Время восстановле ния бомбы",
+                        value: (config.roles.msrV.mainData.boomCd/20)+" сек."
+                    });
+                    stageStats.push({
+                        label: "Восстановление здоровья от настенной коррозии",
+                        value: config.roles.msrV.mainData.wallcorrosiaHeal
+                    });
+                }
+
+                if (stageStats.length) return stageStats;
+            }
+
+            if(ability.configKey == "virusbuff") {
+                stats.push({
+                    label: "Добавочное сопротивление",
+                    value: "+1"
+                });
+
+                stats.push({
+                    label: "Радиус действия",
+                    value: 25
+                });
+            }
+
+            if(ability.configKey == "interception") {
+                stats.push({
+                    label: "Перезарядка",
+                    value: "5 сек."
+                });
+            }
+
+            if (!cfg[ability.configKey]) return stats;
+            let data = cfg[ability.configKey];
+
+            let labels = {
+                xp: 'Энергия',
+                minXp: 'Минимальный опыт',
+                cd: 'Перезарядка',
+                barCd: 'Время перезарядки',
+                time: 'Длительность',
+                timer: 'Время действия',
+                damage: 'Урон',
+                radius: 'Радиус действия',
+                speed: 'Скорость',
+                resistance: 'Сопротивляемость',
+                stun: 'Оглушение',
+                stunTime: 'Время оглушения',
+                motion: 'Сила движения',
+                shock: 'Оглушение',
+                tickrate: 'Интервал',
+                distance: 'Дальность',
+                playersCount: 'Количество игроков',
+                damageMultiplier: 'Коэффициент снятия энергии от урона',
+                healMultiplier: 'Множитель лечения',
+                takingHP: 'Коэффициент поглощения здоровья',
+                slownessrobot: 'Замедление робота',
+                slownessother: 'Замедление остальных',
+                liveTime: 'Время жизни',
+                addXp: 'Получение энергии за нахождение на яме'
+            };
+
+            let tickProperties = [
+                'shock', 'cd', 'barCd', 'time', 'timer', 'stun', 'stunTime', "liveTime", "tickrate"
+            ];
+
+            Object.keys(data).forEach(key => {
+                let value = data[key];
+                let label = labels[key];
+                
+                if(typeof value == "object") {
+                    
+                    Object.keys(value).forEach(i => {
+                        if(key == "motion") return;
+
+                        stats.push({
+                            label: labels[key+""+i] || key,
+                            value: value[i]
+                        });
+                    })
+                    return;
+                }
+
+                if (typeof value !== 'number') return;
+
+                if (key == "endTimer" || key === 'available' || key === 'motion' || key === "barCd" || key === "ambTime" || key === 'use' || key == 'hintTimer' || key == 'speed' || key == 'minXp' || key == "dashRegistrTime") return;
+
+                if (tickProperties.includes(key)) {
+                    value = (value / 20).toFixed(1) + ' сек.';
+                }
+
+                if(ability.configKey == "dash") {
+                    if(key === 'timer') {
+                        label = "Время накапливания"
+                    }
+                }
+
+                if(ability.configKey == "pit") {
+                    if(key === 'radius') {
+                        return;
+                    }
+                }
+
+                if(ability.configKey == "attraction") {
+                    if(key === 'timer') {
+                        return;
+                    }
+                }
+
+                if(ability.configKey == "taran") {
+                    if(key === 'timer') {
+                        return;
+                    }
+                }
+
+                if(ability.configKey == "virusvoice" || ability.configKey == "ratvoice" || ability.configKey == "virusstage") {
+                    return;
+                }
+
+                if(key == 'xp') {
+                    if(value < 1) {
+                        label = "Энергия за тик"
+                    }
+                }
+
+                stats.push({
+                    label: label || key,
+                    value: value
+                });
+            });
+
+            return stats;
+        }
+
+
+        function getMaxStats() {
+            var maxHp = 0
+            var maxDamage = 0
+            var maxResistance = 0
+            var maxHitCd = 0
+            var maxHitStunTime = 0
+            var maxHealMultiplier = 0
+
+            roles.forEach(role => {
+                if(config.roles[role.id] != undefined) {
+                    if(config.roles[role.id]["mainData"] != undefined) {
+                        if(config.roles[role.id]["mainData"].hp != undefined) {
+                            if(config.roles[role.id]["mainData"].hp > maxHp) {
+                                maxHp = config.roles[role.id]["mainData"].hp
+                            }
+                        }
+
+                        if(config.roles[role.id]["mainData"].damage != undefined) {
+                            if(config.roles[role.id]["mainData"].damage > maxDamage) {
+                                maxDamage = config.roles[role.id]["mainData"].damage
+                            }
+                        }
+
+                        if(config.roles[role.id]["mainData"].resistance != undefined) {
+                            if(config.roles[role.id]["mainData"].resistance > maxResistance) {
+                                maxResistance = config.roles[role.id]["mainData"].resistance
+                            }
+                        }
+                    }
+
+                    if(config.roles[role.id].hit != undefined) {
+                        if(config.roles[role.id].hit.cd != undefined) {
+                            if(config.roles[role.id].hit.cd > maxHitCd) {
+                                maxHitCd = config.roles[role.id].hit.cd
+                            }
+                        }
+
+                        if(config.roles[role.id].hit.stunTime != undefined) {
+                            if(config.roles[role.id].hit.stunTime > maxHitStunTime) {
+                                maxHitStunTime = config.roles[role.id].hit.stunTime
+                            }
+                        }
+
+                        if(config.roles[role.id].hit.healMultiplier != undefined) {
+                            if(config.roles[role.id].hit.healMultiplier > maxHealMultiplier) {
+                                maxHealMultiplier = config.roles[role.id].hit.healMultiplier
+                            }
+                        }
+                    }
+                }
+            })
+
+            return {maxHp: maxHp, maxDamage: maxDamage, maxResistance: maxResistance, maxHitCd: maxHitCd, maxHitStunTime: maxHitStunTime, maxHealMultiplier: maxHealMultiplier}
+        }
+
+        function getMinionStats(maxHp, maxDamage, maxResistance) {
+            let m = config.roles.msrVc;
+            let bleed = config.bleedingsData.msrVc;
+            let stats = [];
+
+            let maxStats = getMaxStats()
+
+            if (m.damage !== undefined) stats.push({ label: 'Урон', value: m.damage, percent: (m.damage/maxStats.maxDamage)*100, fill: "fill-red"});
+            if (m.resistance !== undefined) stats.push({ label: 'Сопротивляемость', value: m.resistance + 1, percent: ((m.resistance+1)/(maxStats.maxResistance+1))*100, fill: "fill-purple"});
+            if (m.hit && m.hit.cd !== undefined) stats.push({ label: 'Перезарядка удара', value: (m.hit.cd / 20) + ' сек.', percent: (m.hit.cd/maxStats.maxHitCd)*100, fill: "fill-gray"});
+            if (bleed) {
+                stats.push({ label: 'Кровотечение от удара', stages: [
+                    { label: 'Длительность', value: (bleed.time / 20) + ' сек.'},
+                    { label: 'Интервал', value: (bleed.interval / 20) + ' сек.' },
+                    { label: 'Урон', value: bleed.damage }
+                ] });
+            }
+            stats.push({ label: 'Добавочное сопротивление от ВирусБаффа', value: '+1', percent: 100, fill: "fill-purple"});
+            return stats;
+        }
+
+        function switchRoleTab(name) {
+            document.querySelectorAll('.role-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+            document.querySelectorAll('.role-tab-panel').forEach(p => p.style.display = (p.dataset.panel === name ? 'block' : 'none'));
+        }
+
+        // Рендер списка ролей
+        function renderRoleList(filter = '') {
+            listinit()
+            const list = document.getElementById('roleList');
+            list.innerHTML = '';
+
+            const filtered = roles.filter(role =>
+                role.name.toLowerCase().includes(filter.toLowerCase()) ||
+                role.type.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            filtered.forEach(role => {
+                const item = document.createElement('div');
+                item.className = 'role-item';
+                item.dataset.id = role.id;
+                item.innerHTML = `
+                    <div class="icon ${role.colorClass}">${role.icon}</div>
+                    <div class="info">
+                        <div class="name">${role.name}</div>
+                        <div class="type">${role.type}</div>
+                    </div>
+                `;
+                item.addEventListener('click', () => selectRole(role.id));
+                list.appendChild(item);
+            });
+        }
+
+        // Выбор роли
+        function selectRole(id) {
+            listinit()
+            const role = roles.find(r => r.id === id);
+            if (!role) return;
+
+            // Обновить активный элемент
+            document.querySelectorAll('.role-item').forEach(item => {
+                item.classList.toggle('active', item.dataset.id === id);
+            });
+
+            // Показать информацию
+            document.getElementById('placeholder').style.display = 'none';
+            const detail = document.getElementById('roleDetail');
+            detail.style.display = 'block';
+
+            detail.innerHTML = `
+                <div class="role-detail-header">
+                    <div class="role-info">
+                        <div class="big-icon ${role.colorClass}">
+                            ${role.icon}
+                        </div>
+
+                        <div class="title-block">
+                            <h2>${role.name}</h2>
+                            <div class="subtitle">${role.type}</div>
+                        </div>
+                    </div>
+
+                    <div class="role-render">
+                        <img src="textures/rolerender/${role.id}.png"
+                            alt="${role.name}">
+                    </div>
+                </div>
+
+                ${role.id === 'msrV' ? `
+                    <div class="role-tabs">
+                        <button class="role-tab active" data-tab="main" onclick="switchRoleTab('main')">TC-21 (Вирус)</button>
+                        <button class="role-tab" data-tab="minion" onclick="switchRoleTab('minion')">Приспешник</button>
+                    </div>
+                ` : ''}
+
+                <div class="role-tab-panel" data-panel="main">
+                <div class="description">${role.description}</div>
+
+                <div class="tags">
+                    ${role.tags.map(tag => `<span class="tag ${role.tagClass}">${tag}</span>`).join('')}
+                </div>
+
+                <div class="stats-grid">
+                    ${role.stats.map(stat => `
+                        <div class="stat-card ${stat.stages ? 'stage-stat-card' : ''}">
+                            <div class="stat-label">${stat.label}</div>
+                            ${stat.stages ? `
+                                <div class="stage-stat-list">
+                                    ${stat.stages.map(stage => `<div class="stage-stat-row"><span>${stage.label}</span><b>${stage.value}</b></div>`).join('')}
+                                </div>
+                                ${stat.description ? `<div class="stage-stat-description">${stat.description}</div>` : ''}
+                            ` : `
+                                <div class="stat-value">${stat.value}</div>
+                                ${stat.percent !== undefined ? `<div class="stat-bar"><div class="fill ${stat.fill}" style="width: ${stat.percent}%"></div></div>` : ''}
+                            `}
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="abilities-section">
+                    <h3>${role.id == "gi" || role.id == "sci" || role.id == "zombie" || role.id.startsWith("csg") ? (role.id == "zombie" ? "" : "Особенности") : "Способности"}</h3>
+                    <div class="ability-list">
+                        ${role.abilities.map(ability => {
+                            let stats = getAbilityStats(role, ability);
+
+                            return `
+                                <div class="ability-item">
+                                    <span class="ability-icon">${ability.icon}</span>
+
+                                    <div class="ability-content">
+                                        <div class="ability-name">${ability.name}</div>
+                                        <div class="ability-desc">${ability.desc}</div>
+
+                                        ${stats.length ? `
+                                            <div class="ability-stats">
+                                                ${stats.map(stat => `
+                                                    <div class="ability-stat ${stat.stages ? 'ability-stat-stages' : ''}">
+                                                        <span>${stat.label}</span>
+                                                        ${stat.stages ? `<div class="ability-stage-list">${stat.stages.map(stage => `<div class="ability-stage-row"><small>${stage.label}</small><b>${stage.value}</b></div>`).join('')}</div>` : `<b>${stat.value}</b>`}
+                                                    </div>
+                                                `).join('')}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+                </div>
+
+                ${role.id === 'msrV' ? `
+                <div class="role-tab-panel" data-panel="minion" style="display:none;">
+                    <div class="description">Приспешник — зараженный труп, который через время поднимается и сражается на стороне TC-21 (Вируса). При смерти распыляет облако вируса, которое заражает всех вокруг.</div>
+                    <div class="tags">
+                        <span class="tag ${role.tagClass}">Поддержка</span>
+                        <span class="tag ${role.tagClass}">Кровотечение</span>
+                    </div>
+                    <div class="stats-grid">
+                        ${getMinionStats().map(stat => `
+                            <div class="stat-card ${stat.stages ? 'stage-stat-card' : ''}">
+                                <div class="stat-label">${stat.label}</div>
+                                ${stat.stages ? `
+                                    <div class="stage-stat-list">
+                                        ${stat.stages.map(stage => `<div class="stage-stat-row"><span>${stage.label}</span><b>${stage.value}</b></div>`).join('')}
+                                    </div>
+                                ` : `<div class="stat-value">${stat.value}</div>
+                                ${stat.percent !== undefined ? `<div class="stat-bar"><div class="fill ${stat.fill}" style="width: ${stat.percent}%"></div></div>` : ''}
+                                `}
+                                
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                ` : ''}
+            `;
+
+            // Перезапустить анимацию
+            detail.style.animation = 'none';
+            detail.offsetHeight;
+            detail.style.animation = 'fadeIn 0.3s ease';
+        }
+
+        // Поиск
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderRoleList(e.target.value);
+        });
+
+        // Инициализация
+        renderRoleList();
+    
+        // Высота нижнего бара -> CSS-переменная (нижний отступ списка ролей)
+        (function() {
+            const bar = document.querySelector('.downbar');
+            if (!bar) return;
+            const update = () => {
+                const hgt = bar.getBoundingClientRect().height;
+                if (hgt) document.documentElement.style.setProperty('--downbar-h', hgt + 'px');
+            };
+            bar.addEventListener('load', update);
+            window.addEventListener('resize', update);
+            update();
+        })();
+    </script>
+</body>
+</html>
