@@ -235,7 +235,7 @@
                 +'</br></br> Вы являетесь предателем и не должны раскрывать свою роль. Кооперируйтесь с остальными обьектами и повышайте свою стадию через убийства, превращения.'
                 ,
                 abilities: [
-                    { icon: '<img src="textures/skillicons/ratstage.png" alt="Эволюция">', name: 'Эволюция', desc: 'Развитие крысы по стадиям. Время и требования показаны для каждой стадии.', configKey: 'ratstage' },
+                    { icon: '<img src="textures/skillicons/ratstage.png" alt="Эволюция">', name: 'Эволюция', desc: 'Развитие крысы по стадиям. Время и требования показаны для каждой стадии. При переходе на новую стадию, очки стадии сбрасываются.', configKey: 'ratstage' },
                     { icon: '<img src="textures/skillicons/ratmorph.png" alt="Превращение в крысу">', name: 'Превращение в крысу', desc: 'Параметры превращения и требования к морфу.', configKey: 'ratmorph' },
                     { icon: '<img src="textures/skillicons/ratvoice.png" alt="Связь с обьектами">', name: 'Связь с обьектами', desc: 'Вы попадаете в группу войсчата со всеми обьектами, при использовании данной способности остальные игроки не будут слышать вас в войсчате.', configKey: 'ratvoice' },
                     { icon: '', name: 'Крысиное зрение', desc: 'Пассивная способность, позволяющая видеть игроков сквозь стены в форме крысы.', configKey: 'ratsee' },
@@ -273,7 +273,8 @@
                 description: 'Защитный робот - одна из систем безопасности комплекса.'+
                 '</br></br>Атака - Робот совершает рывок вперед и оглушает всех игроков в площади конуса (2 блока, угол 160 г.) от взляда робота до рывка.'+
                 '</br></br>Робот восстанавливает энергию с помощью зарядных станций расположенных на карте. Имеет 3 уровень допуска без модуля. Можно восстанавливать здоровье с помощью Ремонтного набора.'+
-                '</br></br>Слаб против манёвренных противников и электрического эффекта. Оглушение от оружий не действует на Робота.'
+                '</br></br>Слаб против манёвренных противников и электрического эффекта. Оглушение от оружий не действует на Робота.'+
+                '</br></br>Каждая оперативная группа Thalcore может установить свой модуль на Робота с помощью планшета. Робот начнет выполнять нужные группе задачи и повысит уровень допуска.'
                 ,
                 abilities: [
                     { icon: '<img src="textures/skillicons/taran.png" alt="Таран">', name: 'Таран', desc: 'Робот начинает бежать вперед до отжатия клавиши, при отжатии клавиши робот совершает удар, который отталкивает сильнее обычного. Если у вас перезаряжается удар, то при окончании тарана удара не будет.', configKey: 'taran' },
@@ -359,7 +360,7 @@
                         
                         if(cfg["mainData"].damage != undefined) arr.push({ label: (role.id == "msrV" ? 'Урон (4 стадия)' : 'Урон'), value: cfg["mainData"].damage, percent: (cfg["mainData"].damage / maxDamage) * 100, fill: 'fill-red' })
                         if(cfg["mainData"].chargeXpTick != undefined) arr.push({ label: "Восстановление энергии за секунду на зарядной станции.", value: (cfg["mainData"].chargeXpTick*20), percent: 100, fill: 'fill-teal' })
-
+                        if(cfg["mainData"].repairKitHeal != undefined) arr.push({ label: "Восстановление здоровья с ремонтного набора", value: cfg["mainData"].repairKitHeal, percent: (cfg["mainData"].repairKitHeal / maxHp) * 100, fill: 'fill-green' })
 
                         if(role.id != "msrR" && role.id != "msrV") {
                             if(cfg["mainData"].resistance != undefined) arr.push({ label: (role.id == "msrV" ? 'Сопротивляемость (4 стадия)' : 'Сопротивляемость'), value: (cfg["mainData"].resistance+1), percent: ((cfg["mainData"].resistance+1) / (maxResistance+1)) * 100, fill: 'fill-purple' })
